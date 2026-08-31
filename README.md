@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Notely
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A minimalist note-taking app built with React, TypeScript, and Tailwind CSS. Create, edit, and organize your thoughts in a clean and distraction-free interface.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 📝 Create new notes with title and content
+- ✏️ Edit existing notes
+- 🗑️ Delete notes you no longer need
+- 📋 View all notes in a responsive grid layout
+- ✅ Form validation for empty fields
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** – UI library
+- **TypeScript** – type safety
+- **Tailwind CSS** – styling
+- **React Router** – client-side routing
+- **Font Awesome** – icons
+- **Vite** – build tool
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Prerequisites
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- Node.js (v18 or higher recommended)
+- npm
+
+### Installation
+
+1. Clone the repository
+
+```bash
+   git clone https://github.com/jfourz-code/notely-todoapp.git
+   cd notely-todoapp
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+2. Install dependencies
+
+```bash
+   npm install
+```
+
+3. Run the development server
+
+```bash
+   npm run dev
+```
+
+4. Open your browser and go to `http://localhost:5173`
+
+## Project Structure

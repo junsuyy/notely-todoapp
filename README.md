@@ -48,5 +48,3 @@ A minimalist note-taking app built with React, TypeScript, and Tailwind CSS. Cre
 ```
 
 4. Open your browser and go to `http://localhost:5173`
-
-## Project Structure

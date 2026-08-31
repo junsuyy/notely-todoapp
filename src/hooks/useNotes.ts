@@ -1,19 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Note } from "../types/note";
 
 const useNotes = () => {
-  let id = crypto.randomUUID();
-  let newDate = new Date();
-  const options: Intl.DateTimeFormatOptions = {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  };
-  const date = newDate.toLocaleDateString("en-US", options);
+  const [notes, setNotes] = useState<Note[]>(() => {
+    const saved = localStorage.getItem("notes");
+    try {
+      return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+      return [];
+    }
+  });
 
-  const [notes, setNotes] = useState<Note[]>([]);
+  useEffect(() => {
+    localStorage.setItem("notes", JSON.stringify(notes));
+  }, [notes]);
 
   const handlerAddNotes = (title: string, content: string) => {
+    const id = crypto.randomUUID();
+    const newDate = new Date();
+    const options: Intl.DateTimeFormatOptions = {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    };
+    const date = newDate.toLocaleDateString("en-US", options);
+
     const addNewNote: Note = {
       id: id,
       title: title,

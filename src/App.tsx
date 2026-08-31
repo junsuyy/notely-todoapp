@@ -20,8 +20,8 @@ function App() {
         {/* route to /AllNotes */}
         <Route path="/AllNotes" element={<Home notes={notes} />}></Route>
 
-        {/* route to /Favorites */}
-        <Route path="/Favorites" element={<Home notes={notes} />}></Route>
+        {/* route to /Favorites
+        <Route path="/Favorites" element={<Home notes={notes} />}></Route> */}
 
         {/* route to /NewNotes */}
         <Route

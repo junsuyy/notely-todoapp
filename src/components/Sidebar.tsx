@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileLines } from "@fortawesome/free-regular-svg-icons";
-import { faStar } from "@fortawesome/free-regular-svg-icons";
+// import { faStar } from "@fortawesome/free-regular-svg-icons";
 
 const SideBarNav = () => {
   return (
@@ -31,7 +31,7 @@ const SideBarNav = () => {
           {" "}
           <FontAwesomeIcon icon={faFileLines} /> All Notes
         </NavLink>
-        <NavLink
+        {/* <NavLink
           to="/Favorites"
           className={({ isActive }) =>
             isActive
@@ -41,7 +41,7 @@ const SideBarNav = () => {
         >
           {" "}
           <FontAwesomeIcon icon={faStar} /> Favorites
-        </NavLink>
+        </NavLink> */}
       </div>
     </div>
   );

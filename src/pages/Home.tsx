@@ -36,7 +36,7 @@ const Home = ({ notes }: HomeProps) => {
     );
   } else {
     content = (
-      <div className="grid grid-cols-4 gap-4 overflow-y-auto">
+      <div className="grid grid-cols-1 overflow-y-auto gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ">
         {filteredNotes.map((note) => (
           <Link to={`/Notes/${note.id}`} key={note.id} id="content-card">
             {/* example card start */}
@@ -84,18 +84,25 @@ const Home = ({ notes }: HomeProps) => {
         id="mainContent"
         className="w-full p-6 flex flex-col gap-10 h-screen overflow-hidden"
       >
-        <div id="mainHeader" className="flex justify-between items-center">
+        <div
+          id="mainHeader"
+          className="block sm:flex sm:justify-between sm:items-center"
+        >
           <div id="leftContent" className="left-10">
-            <h1 className="text-3xl font-semibold">My Notes</h1>
-            <h2 className="text-md">Recent thoughts and captures</h2>
+            <h1 className="text-[clamp(1.3rem,4vw,2rem)] font-semibold text-[#5E5CE6] sm:text-black">
+              My Notes
+            </h1>
+            <h2 className="hidden sm:block text-md">
+              Recent thoughts and captures
+            </h2>
           </div>
-          <div id="rightContent" className="flex gap-3">
-            <div id="inputField" className="flex items-center">
+          <div id="rightContent" className="sm:flex gap-3">
+            <div id="inputField" className="flex items-center mt-5">
               <FontAwesomeIcon icon={faSistrix} className="absolute pl-3" />
               <input
                 type="text"
                 placeholder="Search notes..."
-                className="border-b border-[#E2E2E7] p-2 w-70 outline-none relative pl-10"
+                className="border-b border-[#E2E2E7] p-2 w-55 sm:w-70 outline-none relative pl-10"
                 value={search}
                 onChange={(e) => {
                   SetSearchQUery(e.target.value);
@@ -104,7 +111,7 @@ const Home = ({ notes }: HomeProps) => {
             </div>
             <Link
               to={"/NewNotes"}
-              className="bg-[#5E5CE6]  flex justify-center items-center p-2 text-white rounded-4xl w-30 text-sm font-medium cursor-pointer hover:bg-[#6765EF]"
+              className="fixed bottom-6 right-6 z-20 lg:static bg-[#5E5CE6] flex justify-center items-center p-2 text-white rounded-4xl w-30 text-sm font-medium cursor-pointer hover:bg-[#6765EF]"
             >
               + New Note
             </Link>

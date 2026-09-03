@@ -7,7 +7,7 @@ const SideBarNav = () => {
   return (
     <div
       id="sidebar"
-      className="flex flex-col gap-7 w-64 border-r border-[#E2E2E7] p-5"
+      className="hidden sm:flex flex-col gap-7 w-64 border-r border-[#E2E2E7] p-5"
     >
       {/* headline */}
       <div id="headline">

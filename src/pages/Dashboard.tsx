@@ -51,9 +51,9 @@ const Dashboard = () => {
       {/* card content start */}
       <div
         id="card-content"
-        className="flex flex-col gap-2 p-2 max-h-150 overflow-auto scrollbar-thin scrollbar-thumb-gray-50"
+        className="grid grid-cols-1 gap-2 p-2 max-h-150 overflow-auto scrollbar-thin scrollbar-thumb-gray-50"
       >
-        {/* content */}
+        {/* content start */}
         <div
           id="content"
           className="flex flex-col gap-2 p-5 border-0 border-gray-500 rounded-2xl shadow-md"
@@ -81,6 +81,7 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+        {/* content end */}
       </div>
       {/* card content end */}
 

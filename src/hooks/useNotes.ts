@@ -1,60 +1,82 @@
 import { useState, useEffect } from "react";
-import type { Note } from "../types/note";
+import { Note } from "../types/Note";
+import { getNotes, saveNote, deleteNote } from "@/database/notesRepo";
 
 const useNotes = () => {
-  const [notes, setNotes] = useState<Note[]>(() => {
-    const saved = localStorage.getItem("notes");
-    try {
-      return saved ? JSON.parse(saved) : [];
-    } catch (error) {
-      return [];
-    }
-  });
+  // state
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
+  // read data
   useEffect(() => {
-    localStorage.setItem("notes", JSON.stringify(notes));
-  }, [notes]);
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const result = await getNotes();
+        if (!cancelled) {
+          setNotes(result);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          if (e instanceof Error) {
+            setError(e.message);
+          } else {
+            setError("Gagal Memuat Data!");
+          }
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  const handlerAddNotes = (title: string, content: string) => {
+  // add note
+  const addNote = async (
+    save: Omit<Note, "id" | "created_at" | "updated_at">,
+  ) => {
     const id = crypto.randomUUID();
     const newDate = new Date();
-    const options: Intl.DateTimeFormatOptions = {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    };
-    const date = newDate.toLocaleDateString("en-US", options);
 
-    const addNewNote: Note = {
+    const newNote = {
       id: id,
-      title: title,
-      content: content,
-      date: date,
+      title: save.title,
+      content: save.content,
+      created_at: newDate,
+      updated_at: newDate,
+      category: save.category,
+      priority: save.priority,
     };
-    setNotes([...notes, addNewNote]);
+
+    const saved = await saveNote(newNote);
+    setNotes((prev) => [saved, ...prev]);
   };
 
-  const updateNotes = (id: string, title: string, content: string) => {
-    setNotes(
-      notes.map((note) => {
-        if (note.id === id) {
-          return { ...note, title, content };
-        } else {
-          return note;
-        }
-      }),
-    );
+  // update note
+  const updateNote = async (updateNotes: Note) => {
+    const saved = await saveNote(updateNotes);
+    setNotes((prev) => prev.map((n) => (n.id === saved.id ? saved : n)));
   };
 
-  const deleteNotes = (id: string) => {
-    setNotes(notes.filter((note) => note.id !== id));
+  // remove note
+  const removeNote = async (id: string) => {
+    await deleteNote(id);
+    setNotes((prev) => prev.filter((n) => n.id !== id));
   };
 
   return {
     notes,
-    handlerAddNotes,
-    updateNotes,
-    deleteNotes,
+    loading,
+    error,
+    addNote,
+    updateNote,
+    removeNote,
   };
 };
 

@@ -4,6 +4,6 @@ export interface Note {
   content: string;
   created_at: Date;
   updated_at: Date;
-  category: string;
-  priority: string;
+  category: string | null;
+  priority: string | null;
 }

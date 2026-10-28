@@ -10,15 +10,15 @@ import {
 
 import { DropdownType } from "@/types/DropdownType";
 
-const SelectLevel = ({
-  listItems,
-  title,
-}: {
+type SelectProps = {
   listItems: DropdownType[];
   title: string;
-}) => {
+  onValueChange: (value: string | null) => void;
+};
+
+const SelectLevel = ({ listItems, title, onValueChange }: SelectProps) => {
   return (
-    <Select items={listItems}>
+    <Select items={listItems} onValueChange={onValueChange}>
       <SelectTrigger className="w-full max-w-45">
         <SelectValue />
       </SelectTrigger>

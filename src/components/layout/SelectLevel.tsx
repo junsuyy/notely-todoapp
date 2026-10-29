@@ -14,13 +14,21 @@ type SelectProps = {
   listItems: DropdownType[];
   title: string;
   onValueChange: (value: string | null) => void;
+  value: string | null;
+  placeholder: string;
 };
 
-const SelectLevel = ({ listItems, title, onValueChange }: SelectProps) => {
+const SelectLevel = ({
+  listItems,
+  title,
+  onValueChange,
+  value,
+  placeholder,
+}: SelectProps) => {
   return (
-    <Select items={listItems} onValueChange={onValueChange}>
+    <Select items={listItems} value={value} onValueChange={onValueChange}>
       <SelectTrigger className="w-full max-w-45">
-        <SelectValue />
+        <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

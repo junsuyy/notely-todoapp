@@ -4,23 +4,40 @@ import { Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DialogNote from "@/components/layout/Dialog";
 import { Note } from "@/types/Note";
+import { Spinner } from "@/components/ui/spinner";
 
 type DashboardProps = {
   notes: Note[];
-  addNote: (params: Omit<Note, "id" | "created_at" | "updated_at">) => void;
+  addNote: (
+    params: Omit<Note, "id" | "created_at" | "updated_at">,
+  ) => Promise<void>;
+  loading: boolean;
+  handlerOnEdit: (params: Note) => void;
 };
 
-const Dashboard = ({ notes, addNote }: DashboardProps) => {
+const Dashboard = ({
+  notes,
+  addNote,
+  loading,
+  handlerOnEdit,
+}: DashboardProps) => {
   let content;
 
   if (notes.length > 0) {
     content = notes.map((note) => (
       <div
+        key={note.id}
         id="content"
         className="flex flex-col gap-2 p-5 border-0 border-gray-500 rounded-2xl shadow-md"
       >
-        <h1 className="text-lg font-black line-clamp-1">{note.title}</h1>
-        <p className="text-sm font-extralight line-clamp-2">{note.content}</p>
+        <button type="button" onClick={() => handlerOnEdit(note)}>
+          <h1 className="text-lg text-left font-black line-clamp-1">
+            {note.title}
+          </h1>
+          <p className="text-sm text-left font-extralight line-clamp-2">
+            {note.content}
+          </p>
+        </button>
         <div
           id="icon-content"
           className="flex justify-between items-center gap-2 pt-4 border-t"
@@ -32,15 +49,22 @@ const Dashboard = ({ notes, addNote }: DashboardProps) => {
               {note.created_at.toLocaleDateString("en-US")}
             </Badge>
           </div>
-          <div
+          <button
+            type="button"
             id="trash-icon"
             className="p-2 rounded-2xl bg-red-500 hover:bg-red-900"
           >
             <Trash className="text-primer" size="15" />
-          </div>
+          </button>
         </div>
       </div>
     ));
+  } else if (loading) {
+    content = (
+      <div className="flex justify-center items-center h-full">
+        <Spinner className="size-8" />
+      </div>
+    );
   } else {
     content = (
       <div className="text-center pt-10">

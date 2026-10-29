@@ -32,14 +32,18 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
   const [open, setOpen] = useState(false);
 
   const handlerAddNote = async (e: React.FormEvent<HTMLFormElement>) => {
+    // e.prevent default
     e.preventDefault();
+
+    // set kosong semua
+    setTitle("");
+    setContent("");
+    setCategory("");
+    setPriority("");
     setError("");
-    if (
-      title.trim() === "" ||
-      content.trim() === "" ||
-      category === null ||
-      priority === null
-    ) {
+
+    // cek kondisi
+    if (title.trim() === "" || content.trim() === "") {
       setError("*Please fill in completely.");
     } else if (
       category === "" ||
@@ -49,12 +53,12 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     ) {
       setError("*Please fill in completely.");
     } else {
-      await addNotes({ title, content, category, priority });
+      try {
+        await addNotes({ title, content, category, priority });
+      } catch (e) {
+        setError("*Failed to save");
+      }
       setOpen(false);
-      setTitle("");
-      setContent("");
-      setCategory("");
-      setPriority("");
     }
   };
 
@@ -104,11 +108,15 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
           <div className="flex justify-evenly items-center gap-3">
             <SelectLevel
               listItems={Level}
+              placeholder="Level"
+              value={category}
               title="Level"
               onValueChange={setCategory}
             />
             <SelectLevel
               listItems={Tag}
+              placeholder="Tag"
+              value={priority}
               title="Tag"
               onValueChange={setPriority}
             />

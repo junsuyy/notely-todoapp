@@ -21,6 +21,7 @@ const Dashboard = ({
   loading,
   handlerOnEdit,
 }: DashboardProps) => {
+  // content
   let content;
 
   if (notes.length > 0) {
@@ -43,8 +44,8 @@ const Dashboard = ({
           className="flex justify-between items-center gap-2 pt-4 border-t"
         >
           <div id="badge-content" className="flex gap-2">
-            <Badge>{note.priority}</Badge>
-            <Badge className="bg-blue-600">{note.category}</Badge>
+            <Badge className="bg-blue-600 capitalize">{note.category}</Badge>
+            <Badge className="capitalize">{note.priority}</Badge>
             <Badge variant="outline">
               {note.created_at.toLocaleDateString("en-US")}
             </Badge>
@@ -117,19 +118,14 @@ const Dashboard = ({
       {/* menu end */}
 
       {/* card content start */}
-      <div
-        id="card-content"
-        className="grid grid-cols-1 gap-2 p-2 max-h-150 overflow-auto scrollbar-thin scrollbar-thumb-gray-50"
-      >
+      <div id="card-content" className="grid grid-cols-1 gap-2 p-2">
         {/* content start */}
         {content}
         {/* content end */}
       </div>
       {/* card content end */}
 
-      {/* button add start */}
-
-      <div className="fixed right-0 bottom-0 z-10 p-8">
+      <div className="fixed right-0 bottom-0 z-10 p-8 pb-25">
         <DialogNote addNotes={addNote} />
       </div>
       {/* button add end */}

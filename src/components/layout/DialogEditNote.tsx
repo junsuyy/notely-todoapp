@@ -3,8 +3,6 @@ import { Plus } from "lucide-react";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
@@ -35,13 +33,6 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
   const handlerEditNote = async (e: React.FormEvent<HTMLFormElement>) => {
     // e.prevent default
     e.preventDefault();
-
-    // set kosong semua
-    setTitle("");
-    setContent("");
-    setCategory("");
-    setPriority("");
-    setError("");
 
     // cek kondisi
     if (title.trim() === "" || content.trim() === "") {
@@ -110,17 +101,21 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
             <SelectLevel
               listItems={Level}
               title="Level"
+              placeholder="Level"
+              value={category}
               onValueChange={setCategory}
             />
             <SelectLevel
               listItems={Tag}
               title="Tag"
+              placeholder="Tag"
+              value={priority}
               onValueChange={setPriority}
             />
           </div>
-          {/* <div id="error" className="text-sm text-red-600 pt-3 pl-1">
+          <div id="error" className="text-sm text-red-600 pt-3 pl-1">
             {error}
-          </div> */}
+          </div>
           <div className="flex justify-end gap-3 pt-5">
             <DialogClose
               render={

@@ -31,16 +31,18 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
   const [error, setError] = useState<string>("");
   const [open, setOpen] = useState(false);
 
-  const handlerAddNote = async (e: React.FormEvent<HTMLFormElement>) => {
-    // e.prevent default
-    e.preventDefault();
-
+  const resetForm = () => {
     // set kosong semua
     setTitle("");
     setContent("");
     setCategory("");
     setPriority("");
     setError("");
+  };
+
+  const handlerAddNote = async (e: React.FormEvent<HTMLFormElement>) => {
+    // e.prevent default
+    e.preventDefault();
 
     // cek kondisi
     if (title.trim() === "" || content.trim() === "") {
@@ -55,10 +57,11 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     } else {
       try {
         await addNotes({ title, content, category, priority });
+        setOpen(false);
+        resetForm();
       } catch (e) {
         setError("*Failed to save");
       }
-      setOpen(false);
     }
   };
 
@@ -66,7 +69,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button className="p-8 rounded-4xl hover:bg-gray-200">
+          <Button className="p-7 rounded-full hover:bg-gray-200">
             <Plus />
           </Button>
         }
@@ -128,7 +131,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
             <DialogClose
               render={
                 <Button
-                  onClick={() => setError("")}
+                  onClick={() => resetForm()}
                   className="w-30 hover:bg-red-600 hover:text-white"
                   variant="outline"
                 >

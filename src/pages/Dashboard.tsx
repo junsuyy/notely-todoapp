@@ -13,6 +13,7 @@ type DashboardProps = {
   ) => Promise<void>;
   loading: boolean;
   handlerOnEdit: (params: Note) => void;
+  removeNote: (params: string) => Promise<void>;
 };
 
 const Dashboard = ({
@@ -20,6 +21,7 @@ const Dashboard = ({
   addNote,
   loading,
   handlerOnEdit,
+  removeNote,
 }: DashboardProps) => {
   // content
   let content;
@@ -35,7 +37,7 @@ const Dashboard = ({
           <h1 className="text-lg text-left font-black line-clamp-1">
             {note.title}
           </h1>
-          <p className="text-sm text-left font-extralight line-clamp-2">
+          <p className="text-sm text-left font-extralight line-clamp-1">
             {note.content}
           </p>
         </button>
@@ -43,14 +45,21 @@ const Dashboard = ({
           id="icon-content"
           className="flex justify-between items-center gap-2 pt-4 border-t"
         >
-          <div id="badge-content" className="flex gap-2">
-            <Badge className="bg-blue-600 capitalize">{note.category}</Badge>
-            <Badge className="capitalize">{note.priority}</Badge>
-            <Badge variant="outline">
-              {note.created_at.toLocaleDateString("en-US")}
+          <div id="badge-content" className="flex flex-col gap-3">
+            <div id="atas" className="flex gap-2">
+              <Badge className="bg-blue-600 capitalize">{note.category}</Badge>
+              <Badge className="capitalize">{note.priority}</Badge>
+              <Badge variant="outline">
+                {note.created_at.toLocaleDateString("en-US")}
+              </Badge>
+            </div>
+
+            <Badge className="bg-purple-400">
+              Updated: {note.updated_at.toLocaleDateString("en-US")}
             </Badge>
           </div>
           <button
+            onClick={() => removeNote(note.id)}
             type="button"
             id="trash-icon"
             className="p-2 rounded-2xl bg-red-500 hover:bg-red-900"
@@ -125,7 +134,7 @@ const Dashboard = ({
       </div>
       {/* card content end */}
 
-      <div className="fixed right-0 bottom-0 z-10 p-8 pb-25">
+      <div className="sticky w-full bottom-0">
         <DialogNote addNotes={addNote} />
       </div>
       {/* button add end */}

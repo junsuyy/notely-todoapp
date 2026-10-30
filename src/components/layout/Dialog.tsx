@@ -47,12 +47,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     // cek kondisi
     if (title.trim() === "" || content.trim() === "") {
       setError("*Please fill in completely.");
-    } else if (
-      category === "" ||
-      category === null ||
-      priority === "" ||
-      priority === null
-    ) {
+    } else if (category === "" || priority === "") {
       setError("*Please fill in completely.");
     } else {
       try {
@@ -69,7 +64,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button className="p-7 rounded-full hover:bg-gray-200">
+          <Button className="p-5 w-full rounded-full hover:bg-gray-200">
             <Plus />
           </Button>
         }

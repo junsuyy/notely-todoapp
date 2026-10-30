@@ -6,7 +6,7 @@ import { Note } from "./types/Note";
 import DialogEditNote from "./components/layout/DialogEditNote";
 
 function App() {
-  const { notes, addNote, loading, updateNote } = useNotes();
+  const { notes, addNote, loading, updateNote, removeNote } = useNotes();
   const [selectedNotes, setSelectedNotes] = useState<Note | null>(null);
   const handlerOnEdit = (note: Note) => {
     setSelectedNotes(note);
@@ -20,6 +20,7 @@ function App() {
         addNote={addNote}
         loading={loading}
         handlerOnEdit={handlerOnEdit}
+        removeNote={removeNote}
       />
       {selectedNotes !== null && (
         <DialogEditNote

@@ -102,15 +102,15 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
               listItems={Level}
               title="Level"
               placeholder="Level"
-              value={category}
-              onValueChange={setCategory}
+              value={priority}
+              onValueChange={setPriority}
             />
             <SelectLevel
               listItems={Tag}
               title="Tag"
               placeholder="Tag"
-              value={priority}
-              onValueChange={setPriority}
+              value={category}
+              onValueChange={setCategory}
             />
           </div>
           <div id="error" className="text-sm text-red-600 pt-3 pl-1">

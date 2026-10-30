@@ -12,6 +12,36 @@ function App() {
     setSelectedNotes(note);
   };
 
+  // rubahWarnaLevel
+  const rubahWarna = (priority: string | null) => {
+    switch (priority) {
+      case "high":
+        return "bg-red-500";
+      case "medium":
+        return "bg-amber-500";
+      case "low":
+        return "bg-green-500";
+    }
+  };
+
+  // rubahWarnTag
+  const rubahWarnaTag = (category: string | null) => {
+    switch (category) {
+      case "ide":
+        return "bg-purple-600";
+      case "todo":
+        return "bg-blue-600";
+      case "note":
+        return "bg-slate-600";
+      case "jurnal":
+        return "bg-pink-600";
+      case "work":
+        return "bg-cyan-600";
+      case "task":
+        return "bg-indigo-600";
+    }
+  };
+
   return (
     <>
       <Navbar />
@@ -21,6 +51,8 @@ function App() {
         loading={loading}
         handlerOnEdit={handlerOnEdit}
         removeNote={removeNote}
+        rubahWarna={rubahWarna}
+        rubahWarnaTag={rubahWarnaTag}
       />
       {selectedNotes !== null && (
         <DialogEditNote

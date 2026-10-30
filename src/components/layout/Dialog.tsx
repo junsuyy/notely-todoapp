@@ -64,7 +64,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button className="p-5 w-full rounded-full hover:bg-gray-200">
+          <Button className="p-5 w-full rounded-full hover:bg-gray-200 shadow-2xl">
             <Plus />
           </Button>
         }
@@ -107,16 +107,16 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
             <SelectLevel
               listItems={Level}
               placeholder="Level"
-              value={category}
+              value={priority}
               title="Level"
-              onValueChange={setCategory}
+              onValueChange={setPriority}
             />
             <SelectLevel
               listItems={Tag}
               placeholder="Tag"
-              value={priority}
+              value={category}
               title="Tag"
-              onValueChange={setPriority}
+              onValueChange={setCategory}
             />
           </div>
           <div id="error" className="text-sm text-red-600 pt-3 pl-1">

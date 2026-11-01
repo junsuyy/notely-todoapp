@@ -6,6 +6,7 @@ import DialogNote from "@/components/layout/Dialog";
 import { Note } from "@/types/Note";
 import { Spinner } from "@/components/ui/spinner";
 import { useState } from "react";
+import useToast from "@/hooks/useToast";
 
 type DashboardProps = {
   notes: Note[];
@@ -33,6 +34,9 @@ const Dashboard = ({
   // filter state
   const [priorityTask, setPriorityTask] = useState<string>("all");
 
+  // toast
+  const { showToast } = useToast();
+
   // filter handler
   const handlerFilter = (params: string) => {
     if (params === "all") {
@@ -52,16 +56,7 @@ const Dashboard = ({
   // filtering
   if (priorityTask === "all") {
     // filter
-    filteredNotes = notes.filter((n) => {
-      // filter all
-      const allTask = notes;
-
-      // filter with calender
-      const filterTanggal = n.created_at.getDate() === date?.getDate();
-
-      // return all
-      return allTask && filterTanggal;
-    });
+    filteredNotes = notes;
   } else {
     // filter
     filteredNotes = notes.filter((n) => {
@@ -116,7 +111,10 @@ const Dashboard = ({
             </Badge>
           </div>
           <button
-            onClick={() => removeNote(note.id)}
+            onClick={() => {
+              removeNote(note.id);
+              showToast("success", "Berhasil Menghapus Note");
+            }}
             type="button"
             id="trash-icon"
             className="p-2 rounded-2xl bg-red-500 hover:bg-red-900"

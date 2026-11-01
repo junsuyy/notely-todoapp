@@ -16,6 +16,7 @@ import { Level } from "@/types/Level";
 import { Tag } from "@/types/Tag";
 import { useState } from "react";
 import { Note } from "@/types/Note";
+import useToast from "@/hooks/useToast";
 
 type DialogEditNoteProps = {
   note: Note;
@@ -29,6 +30,9 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
   const [priority, setPriority] = useState(note.priority);
   const [category, setCategory] = useState(note.category);
   const [error, setError] = useState<string>();
+
+  // toast
+  const { showToast } = useToast();
 
   const handlerEditNote = async (e: React.FormEvent<HTMLFormElement>) => {
     // e.prevent default
@@ -127,7 +131,11 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
                 </Button>
               }
             ></DialogClose>
-            <Button className="w-30 hover:bg-gray-500" type="submit">
+            <Button
+              className="w-30 hover:bg-gray-500"
+              type="submit"
+              onClick={() => showToast("success", "Berhasil Update Note")}
+            >
               Save
             </Button>
           </div>

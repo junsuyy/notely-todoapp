@@ -4,6 +4,7 @@ import useNotes from "./hooks/useNotes";
 import Dashboard from "./pages/Dashboard";
 import { Note } from "./types/Note";
 import DialogEditNote from "./components/layout/DialogEditNote";
+import { Toaster } from "./components/ui/toast";
 
 function App() {
   const { notes, addNote, loading, updateNote, removeNote } = useNotes();
@@ -62,6 +63,7 @@ function App() {
           updateNote={updateNote}
         />
       )}
+      <Toaster />
     </>
   );
 }

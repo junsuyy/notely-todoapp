@@ -18,6 +18,7 @@ import { Level } from "@/types/Level";
 import { Tag } from "@/types/Tag";
 import { useState } from "react";
 import { Note } from "@/types/Note";
+import useToast from "@/hooks/useToast";
 
 type AddNotesProps = {
   addNotes: (param: Omit<Note, "id" | "created_at" | "updated_at">) => void;
@@ -30,6 +31,9 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
   const [priority, setPriority] = useState<string | null>("");
   const [error, setError] = useState<string>("");
   const [open, setOpen] = useState(false);
+
+  // toast
+  const { showToast } = useToast();
 
   const resetForm = () => {
     // set kosong semua
@@ -134,7 +138,11 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
                 </Button>
               }
             ></DialogClose>
-            <Button className="w-30 hover:bg-gray-500" type="submit">
+            <Button
+              className="w-30 hover:bg-gray-500"
+              type="submit"
+              onClick={() => showToast("success", "Berhasil Membuat Note")}
+            >
               Save
             </Button>
           </div>

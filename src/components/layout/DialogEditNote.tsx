@@ -52,6 +52,7 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
       try {
         await updateNote({ ...note, title, content, priority, category });
         onClose();
+        showToast("success", "Berhasil Update Note");
       } catch (e) {
         setError("*Failed to save");
       }
@@ -131,11 +132,7 @@ const DialogEditNote = ({ note, onClose, updateNote }: DialogEditNoteProps) => {
                 </Button>
               }
             ></DialogClose>
-            <Button
-              className="w-30 hover:bg-gray-500"
-              type="submit"
-              onClick={() => showToast("success", "Berhasil Update Note")}
-            >
+            <Button className="w-30 hover:bg-gray-500" type="submit">
               Save
             </Button>
           </div>

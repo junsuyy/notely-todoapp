@@ -58,6 +58,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
         await addNotes({ title, content, category, priority });
         setOpen(false);
         resetForm();
+        showToast("success", "Berhasil Membuat Note");
       } catch (e) {
         setError("*Failed to save");
       }
@@ -138,11 +139,7 @@ const DialogNote = ({ addNotes }: AddNotesProps) => {
                 </Button>
               }
             ></DialogClose>
-            <Button
-              className="w-30 hover:bg-gray-500"
-              type="submit"
-              onClick={() => showToast("success", "Berhasil Membuat Note")}
-            >
+            <Button className="w-30 hover:bg-gray-500" type="submit">
               Save
             </Button>
           </div>
